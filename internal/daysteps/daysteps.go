@@ -6,6 +6,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/Yandex-Practicum/tracker/internal/spentcalories"
 )
 
 const (
@@ -50,7 +52,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	distanceMeters := float64(steps) * stepLength
 	distanceKm := distanceMeters / mInKm
 
-	calories, err := WalkingSpentCalories(steps, weight, height, duration)
+	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 	if err != nil {
 		fmt.Println(err)
 		return ""
